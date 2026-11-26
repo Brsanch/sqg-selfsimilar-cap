@@ -1,0 +1,45 @@
+{
+  "status": "OK",
+  "all_passed": true,
+  "runtime": 0.38759589195251465,
+  "checks": {
+    "check1_Q_vs_quad": {
+      "passed": true,
+      "max_abs_diff_J160": 1.384128895094735e-08
+    },
+    "check2_phi0_phi1_vs_quad": {
+      "passed": true,
+      "max_p0_err": 0.0,
+      "max_p1_err": 9.4039548065783e-38
+    },
+    "check3_all_k_bounds": {
+      "passed": true,
+      "max_true_over_ub_Q": 0.2911923699099931,
+      "max_true_over_ub_phi1": 0.819889034065143
+    },
+    "check4_column_tail_ub": {
+      "passed": true,
+      "max_true_over_ub": 0.4659423747279571
+    },
+    "check5_rational_remainder_identity": {
+      "passed": true,
+      "max_50digit_err": 3.7772734933281117e-50
+    },
+    "check6_lossless_and_1pct_margin": {
+      "passed": true,
+      "S_lo_1pct": 0.969601010000704,
+      "S_hi_1pct": 0.8451829864740551
+    },
+    "check7_L_enclosure_vs_N192": {
+      "passed": true,
+      "L_lo": 14.303284809601028,
+      "L_192": 14.30329132172066,
+      "L_hi": 14.30329783383799,
+      "width": 1.3024236961811653e-05
+    },
+    "check8_source_hashes": {
+      "passed": true,
+      "files_verified": 3
+    }
+  }
+}

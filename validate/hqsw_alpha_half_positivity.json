@@ -1,0 +1,14 @@
+{
+  "status": "CERTIFIED-GLOBAL-POSITIVITY-ON-0-1",
+  "min_a_star_on_0_0p9998_lo": 6.242467076191122e-05,
+  "pos_integral_coeff_lo": 0.41779559190751386,
+  "tail_upper_coeff_ub": 0.044382993660049525,
+  "net_slope_1_minus_s_lo": 0.3734125982474643,
+  "net_slope_1_minus_z_lo": 0.18670629912373216,
+  "ratio_mu_over_W0_lo": 3.453330460913156,
+  "ratio_mu_over_W0_hi": 3.4533390275692173,
+  "W0_star_lo": 4.141874782536479,
+  "W0_star_hi": 4.141881285759963,
+  "lambda_star_lo": 0.2895748120924847,
+  "lambda_star_hi": 0.2895755304389758
+}
