@@ -7,6 +7,8 @@ Companion code and data for the paper:
 > Release: [`v1.0.0`](https://github.com/Brsanch/sqg-selfsimilar-cap/releases/tag/v1.0.0) · License: [MIT `LICENSE`](LICENSE)  
 > Manuscript: [`paper/sqg_selfsimilar_cap_and_compactification.pdf`](paper/sqg_selfsimilar_cap_and_compactification.pdf) ([LaTeX source](paper/sqg_selfsimilar_cap_and_compactification.tex))
 
+**Preprint. Not peer reviewed.**
+
 ## Overview
 
 This repository provides interval- and ball-arithmetic verification scripts and floating-point spectral diagnostics for the one-dimensional self-similar finite-time blowup profiles of the inviscid generalized surface quasi-geostrophic (gSQG) reductions studied by Hou, Qin, Sire, and Wu (*Discrete Contin. Dyn. Syst.* **56** (2026), 379–421; `arXiv:2603.11301`). At the critical logarithmic parameter $\alpha = 1/2$, the full-plane profile equation reduces to the compact self-adjoint De Gregorio eigenproblem of Huang, Tong, and Wei (*Comm. Math. Phys.* **402** (2023), 2791–2829; `arXiv:2209.08232`; see also Huang, Qin, Wang, and Wei, *Arch. Ration. Mech. Anal.* **248** (2024), art. 22), where qualitative existence, positivity on $(0, 1)$, simplicity of the leading eigenvalue, and global uniqueness up to scaling among positive profiles were established for its leading eigenfunction.
