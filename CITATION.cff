@@ -2,13 +2,15 @@ cff-version: 1.2.0
 message: "If you use this work, please cite it using the metadata below."
 type: software
 title: "Computer-Assisted Enclosures for the Critical 1D Generalized SQG Profile and Algebraic Compactification for Half-Plane Profiles"
-abstract: "Preprint. Not peer reviewed. This paper establishes quantitative computer-assisted enclosures for the critical (α = 1/2) self-similar blowup profile of the one-dimensional inviscid generalized surface quasi-geostrophic (gSQG) equation, together with weighted essential-spectrum results for its local linearized transport operator and an algebraic compactification for the half-plane family with α in (0, 1/2). Existence and uniqueness up to scaling of the positive leading eigenfunction of the critical profile were proved by Huang, Tong, and Wei (2023). A radii-polynomial argument in interval arithmetic encloses the profile within ℓ1 distance 10^{-7} of a numerical approximation, gives two-sided bounds L*(1/2) ∈ [14.30328480, 14.30329784] and λ* ∈ [0.28957481, 0.28957554] for the simple leading eigenvalue, and certifies C^1 regularity on [0, 1], global positivity on [0, 1), and a boundary-slope lower bound c_1 ≥ 0.1867."
+abstract: "Preprint. This paper establishes quantitative computer-assisted enclosures for the critical (α = 1/2) self-similar blowup profile of the one-dimensional inviscid generalized surface quasi-geostrophic (gSQG) equation, together with weighted essential-spectrum results for its local linearized transport operator and an algebraic compactification for the half-plane family with α in (0, 1/2). Existence and uniqueness up to scaling of the positive leading eigenfunction of the critical profile were proved by Huang, Tong, and Wei (2023). A radii-polynomial argument in interval arithmetic encloses the profile within ℓ1 distance 10^{-7} of a numerical approximation, gives two-sided bounds L*(1/2) ∈ [14.30328480, 14.30329784] and λ* ∈ [0.28957481, 0.28957554] for the simple leading eigenvalue, and certifies C^1 regularity on [0, 1], global positivity on [0, 1), and a boundary-slope lower bound c_1 ≥ 0.1867."
 authors:
   - family-names: Sanchez
     given-names: Bryan
     orcid: "https://orcid.org/0009-0000-6080-5407"
     affiliation: "Independent Researcher"
 license: MIT
+version: "1.0.2"
+date-released: "2026-12-05"
 repository-code: "https://github.com/Brsanch/sqg-selfsimilar-cap"
 preferred-citation:
   type: article
@@ -20,4 +22,4 @@ preferred-citation:
       affiliation: "Independent Researcher"
   year: 2026
   url: "https://github.com/Brsanch/sqg-selfsimilar-cap"
-  notes: "Preprint. Not peer reviewed."
+  notes: "Preprint."
