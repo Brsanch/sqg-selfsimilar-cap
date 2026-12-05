@@ -129,12 +129,10 @@ def make_fig2() -> None:
                  label=r"Last coeff. $|a_N|$ ($\sim 1.334^{-N}$)")
     ax2.semilogy(Ns, res_ode, "s--", color="#D95F02", linewidth=1.5,
                  label=r"ODE residual $\|\mathrm{res}\|_\infty$")
-    ax2.axhline(1.1e-2, color="#C0392B", linestyle=":", linewidth=1.3,
-                label=r"Truncated-domain error ($1.1\times 10^{-2}$)")
     ax2.set_xlabel(r"Chebyshev degree $N$")
     ax2.set_ylabel("Error / tail coefficient")
     ax2.set_xticks(Ns)
-    ax2.set_ylim(1e-11, 2e-1)
+    ax2.set_ylim(1e-11, 1e-2)
     ax2.set_title(r"(b) Pre-asymptotic geometric decay at $\alpha = 0.25$")
     ax2.legend(loc="upper right", bbox_to_anchor=(0.99, 0.85), frameon=True, framealpha=0.94, fontsize=7.4)
     ax2.grid(True, which="both", linestyle=":", alpha=0.35)

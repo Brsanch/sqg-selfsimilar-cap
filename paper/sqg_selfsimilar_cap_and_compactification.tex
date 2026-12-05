@@ -46,7 +46,7 @@
 \maketitle
 
 \begin{abstract}
-We establish quantitative computer-assisted enclosures for the critical ($\alpha = 1/2$) profile, weighted essential-spectrum results for its local linearized transport operator $\widetilde{\mathcal{L}}_{\mathrm{loc}}$, and algebraically compactified discretizations for the half-plane family ($\alpha \in (0, 1/2)$) of one-dimensional self-similar blowup profiles of the inviscid generalized surface quasi-geostrophic (gSQG) equation of Hou, Qin, Sire, and Wu (2026). At $\alpha = 1/2$, the full-plane profile equation reduces to the compact self-adjoint De Gregorio eigenproblem whose positive leading eigenfunction was proved to exist and be unique up to scaling by Huang, Tong, and Wei (2023). Diagonalizing the logarithmic kernel in shifted Chebyshev polynomials yields an explicit continuum Galerkin operator $Q_{j,k}$ with elementary all-$k$ $\ellone$ tail bounds. A nonlinear rational-map radii-polynomial proof at $N = 96$ in 60-digit interval arithmetic (cross-verified in FLINT/Arb) encloses the profile within $\|a^* - \bar{a}\|_1 \le 10^{-7}$ (unique in $\overline{B}_{0.03}(\bar{a})$), gives two-sided bounds $L^*(1/2) \in [14.30328480,\, 14.30329784]$ and $\lambda^* \in [0.28957481,\, 0.28957554]$ for the simple leading eigenvalue, and certifies $C^1([0, 1])$ regularity, global positivity on $[0, 1)$, and boundary slope $c_1 = -a^{*\prime}(1) \ge 0.1867$. We further determine the Fredholm and Weyl essential spectra of $\widetilde{\mathcal{L}}_{\mathrm{loc}}$ on $L^2((0, 1), z^\gamma (1 - z)^\beta dz)$ and introduce an algebraic compactification $y = (1 + x^2)^{-\beta_\infty}$ eliminating domain truncation across $\alpha \in [0.10, 0.49]$.
+We establish quantitative computer-assisted enclosures for the critical ($\alpha = 1/2$) profile (in the normalization $a(0) = 1$, $c_l = -1$), weighted essential-spectrum results for its local linearized transport operator $\widetilde{\mathcal{L}}_{\mathrm{loc}}$, and algebraically compactified discretizations for the half-plane family ($\alpha \in (0, 1/2)$) of one-dimensional self-similar blowup profiles of the inviscid generalized surface quasi-geostrophic (gSQG) equation of Hou, Qin, Sire, and Wu (2026). At $\alpha = 1/2$, the full-plane profile equation reduces to the compact self-adjoint De Gregorio eigenproblem whose positive leading eigenfunction was proved to exist and be unique up to scaling by Huang, Tong, and Wei (2023). Diagonalizing the logarithmic kernel in shifted Chebyshev polynomials yields an explicit continuum Galerkin operator $Q_{j,k}$ with elementary all-$k$ $\ellone$ tail bounds. A nonlinear rational-map radii-polynomial proof at $N = 96$ in 60-digit interval arithmetic (cross-verified in FLINT/Arb) encloses the profile within $\|a^* - \bar{a}\|_1 \le 10^{-7}$ (unique in $\overline{B}_{0.03}(\bar{a})$), gives two-sided bounds $L^*(1/2) \in [14.30328480,\, 14.30329784]$ and $\lambda^* \in [0.28957481,\, 0.28957554]$ for the simple leading eigenvalue, and certifies $C^1([0, 1])$ regularity, global positivity on $[0, 1)$, and boundary slope $c_1 = -a^{*\prime}(1) \ge 0.1867$. We further determine the Fredholm and Weyl essential spectra of $\widetilde{\mathcal{L}}_{\mathrm{loc}}$ on $L^2((0, 1), z^\gamma (1 - z)^\beta dz)$ and introduce an algebraic compactification $y = (1 + x^2)^{-\beta_\infty}$ eliminating domain truncation across $\alpha \in [0.10, 0.49]$.
 
 \medskip
 \noindent\textbf{MSC 2020:} 35Q35, 35B44, 37N10, 65G40, 65N35, 47A10.
@@ -60,18 +60,18 @@ One-dimensional active-scalar models of the Constantin--Lax--Majda~\cite{clm1985
 
 Recently, Hou, Qin, Sire, and Wu~\cite{hqsw2026} derived one-dimensional reductions capturing the leading-order singular behavior of the inviscid generalized SQG equation with infinite energy on both the whole plane $\R^2$ and the upper half-plane $\R^2_+$, and proved existence and regularity of two families of self-similar finite-time blowup profiles via a Schauder fixed-point argument:
 \begin{enumerate}[leftmargin=*,topsep=2pt,itemsep=1pt]
-\item a \emph{full-plane} compactly supported odd profile $\Omega(x) = x\,a((x/L)^2)$ on $[-L, L]$ for $\alpha \in (0, 1)$ with $c_\omega = c_l = -1/(2 - 2\alpha)$, where $a(z)$ vanishes linearly at the free boundary $z = 1$ with singular higher-order correction $(1 - z)^{3 - 2\alpha}$ (or $(1 - z)^2 \log(1 - z)$ at $\alpha = 1/2$); and
-\item a \emph{half-plane} focusing profile $\Theta(x) = x f(x)$ on $[0, \infty)$ for $\alpha \in (0, 1/2)$ with algebraically decaying tail $(1 + x^2)^{-p/2}$ ($p := 1 - c_\theta / c_l$), approaching the Burgers profile as $\alpha \to \frac{1}{2}^-$.
+\item a \emph{full-plane} compactly supported odd profile $\Omega(x) = x\,a((x/L)^2)$ on $[-L, L]$ for $\alpha \in (0, 1)$ with $c_\omega = c_l = -1/(2 - 2\alpha)$, where $a(z)$ vanishes linearly at the free boundary $z = 1$ (at $\alpha = 1/2$ the numerical profile shows a higher-order correction of the form $(1 - z)^2 \log(1 - z)$, which we use only as an interpretation of Figure~\ref{fig:cap} and do not prove); and
+\item a \emph{half-plane} focusing profile $\Theta(x) = x f(x)$ on $[0, \infty)$ for $\alpha \in (0, 1/2)$ with algebraically decaying tail $(1 + x^2)^{-p/2}$ ($p := 1 - c_\theta / c_l$), which is observed numerically in~\cite{hqsw2026}, and in Section~\ref{sec:hp_num} below, to approach the Burgers profile as $\alpha \to \frac{1}{2}^-$.
 \end{enumerate}
 
-At the critical logarithmic parameter $\alpha = 1/2$, the full-plane self-similar profile equation coincides with the compactly supported De Gregorio blowup equation on the real line: as shown in Section~\ref{sec:galerkin}, eliminating the scaling constant reduces it to a linear eigenvalue problem $K a = \lambda a$ for a compact, positive-definite, self-adjoint logarithmic operator on $H_{0,\mathrm{odd}}^1([-1, 1])$. Qualitative existence, global uniqueness up to scaling among positive profiles, simplicity of the leading eigenvalue, and positivity of this critical profile were already proved analytically by Huang, Tong, and Wei~\cite{htw2023} (see also Huang, Qin, Wang, and Wei~\cite{hqww2024} for smooth self-similar blowup profiles of the generalized Constantin--Lax--Majda model). The leading eigenpair of the associated operator was computed numerically in~\cite{htw2023} (leading eigenvalue $\approx 0.2896$), and Chen, Hou, and Huang~\cite{chen2021dg} combined a numerically constructed approximate profile with rigorous residual and energy estimates to prove nonlinear stability of the De Gregorio profile in weighted norms. Neither~\cite{htw2023,chen2021dg} nor the non-constructive Schauder fixed-point proof of~\cite{hqsw2026} across $\alpha \in (0, 1)$, however, provides interval enclosures of the exact profile in a fixed Banach space, of the support radius, of the leading eigenvalue, or of the free-boundary slope, and the linearized stability spectra of the families in~\cite{hqsw2026} remain open. Interval-arithmetic verification of scalar constants for a critical whole-line profile of a different model, the periodic generalized Constantin--Lax--Majda equation, appears in the recent work of Hou, Qin, and Song~\cite{hqs2026}; the present paper is a validated-numerics companion to~\cite{htw2023,hqsw2026} for the $\alpha = 1/2$ profile and uses established radii-polynomial and Chebyshev-series techniques~\cite{vandenberg2015,lessard2014}. In addition, the half-plane numerical computation in~\cite{hqsw2026} on a truncated physical interval $[0, X_{\max}]$ suffers from algebraic-tail truncation error ($N = 50{,}000$ grid points on $[0, 2.4 \times 10^8]$ with residual $\sim 1.1 \times 10^{-2}$).
+At the critical logarithmic parameter $\alpha = 1/2$, the full-plane self-similar profile equation coincides with the compactly supported De Gregorio blowup equation on the real line: as shown in Section~\ref{sec:galerkin}, eliminating the scaling constant reduces it to a linear eigenvalue problem $K a = \lambda a$ for a compact, positive-definite, self-adjoint logarithmic operator on $H_{0,\mathrm{odd}}^1([-1, 1])$. Qualitative existence, global uniqueness up to scaling among positive profiles, simplicity of the leading eigenvalue, and positivity of this critical profile were already proved analytically by Huang, Tong, and Wei~\cite{htw2023} (see also Huang, Qin, Wang, and Wei~\cite{hqww2024} for smooth self-similar blowup profiles of the generalized Constantin--Lax--Majda model). The leading eigenpair of the associated operator was computed numerically in~\cite{htw2023} (leading eigenvalue $\approx 0.2896$), and Chen, Hou, and Huang~\cite{chen2021dg} combined a numerically constructed approximate profile with rigorous residual and energy estimates to prove nonlinear stability of the De Gregorio profile in weighted norms. Neither~\cite{htw2023,chen2021dg} nor the non-constructive Schauder fixed-point proof of~\cite{hqsw2026} across $\alpha \in (0, 1)$, however, provides interval enclosures of the exact profile in a fixed Banach space, of the support radius, of the leading eigenvalue, or of the free-boundary slope, and the linearized stability spectra of the families in~\cite{hqsw2026} remain open. Scalar interval-arithmetic verifications supporting the construction of a critical whole-line profile for the periodic generalized Constantin--Lax--Majda equation, a different model, appear in the recent work of Hou, Qin, and Song~\cite{hqs2026}; the present paper is a validated-numerics companion to~\cite{htw2023,hqsw2026} for the $\alpha = 1/2$ profile and uses established radii-polynomial and Chebyshev-series techniques~\cite{vandenberg2015,lessard2014}. The half-plane numerics in~\cite{hqsw2026} are carried out on a truncated physical interval $[0, X_{\max}]$ ($N = 50{,}000$ grid points on $[0, 2.4 \times 10^8]$), so the algebraic tail is cut off; the compactification of Section~\ref{sec:halfplane} avoids this truncation. We do not compare error levels with that computation, because the quantities reported there differ from the ones computed here.
 
 Accordingly, the contributions of this paper are quantitative, spectral, and methodological:
 \begin{itemize}[leftmargin=*,topsep=2pt,itemsep=1pt]
 \item \emph{Zero-aliasing Chebyshev--Galerkin operator and tail bounds (Section~\ref{sec:galerkin}).} Diagonalizing the logarithmic kernel at $\alpha = 1/2$ in odd Chebyshev polynomials yields an explicit closed-form continuum Galerkin matrix $Q_{j,k}$ and endpoint functionals $\phi_0, \phi_1$ free of Lobatto aliasing (Proposition~\ref{prop:exact_Q}), together with elementary closed-form all-$k$ $\ellone$ tail bounds (Lemma~\ref{lem:tails}).
 \item \emph{Validated quantitative $\ellone$ profile, support-radius, eigenvalue, and slope enclosures at $\alpha = 1/2$ (Section~\ref{sec:cap}).} Complementing the qualitative existence and uniqueness theorem of~\cite{htw2023}, we use a nonlinear rational-map radii-polynomial formulation in 60-digit interval arithmetic (independently cross-verified in outward-rounded FLINT/Arb C ball arithmetic) at $N = 96$ to enclose the exact eigenfunction within $\|a^* - \bar{a}\|_1 \le 10^{-7}$ (locally unique in $\overline{B}_{0.03}(\bar{a})$) and obtain two-sided bounds $L^*(1/2) \in [14.30328480,\, 14.30329784]$ and $\lambda^* \in [0.28957481,\, 0.28957554]$ (Theorem~\ref{thm:cap}). The nonlinear rational-map formulation does not itself rely on self-adjointness, but extending it to $\alpha \ne 1/2$ requires new operator bounds (see the first open problem in Section~\ref{sec:conclusion}). A two-step H\"older bootstrap, an exact Hilbert--Schmidt norm identity $\|\mathcal{T}\|_{\mathrm{HS}}^2 = \frac{1}{9} + \frac{1}{3\pi^2} < 2(\lambda^*)^2$, and an interval kernel estimate further certify that $\lambda^*$ is the simple leading eigenvalue, $a^* \in C^1([0, 1]) \cap C^\infty([0, 1))$, $a^*(z) > 0$ on $[0, 1)$, and $c_1 = -a^{*\prime}(1) \ge 0.1867$ (Corollary~\ref{cor:bcs}).
-\item \emph{Weighted essential spectrum of the local transport operator (Section~\ref{sec:fullplane_spec}).} Using global travel-time conjugation, we compute the exact Fredholm and Weyl essential spectra of the local linearized operator $\widetilde{\mathcal{L}}_{\mathrm{loc}}$ on $L^2((0, 1), z^\gamma(1 - z)^\beta dz)$ (Proposition~\ref{prop:ess_spec}), identifying the exact weight range $\gamma \in (-3, -1)$, $\beta > -1$ that shifts the essential spectrum into $\{\operatorname{Re}\lambda < 0\}$ while retaining the time-shift mode, and clarifying why unweighted Chebyshev collocation exhibits drifting finite-$N$ modes and why clamping $h(1) = 0$ creates a spurious boundary instability.
-\item \emph{Exact algebraic compactification for the half-plane family (Section~\ref{sec:halfplane}).} Introducing the coordinate $y = (1 + x^2)^{-\beta_\infty}$~\cite{boyd2001} cancels the far-field Jacobian singularity in $U'(0)$ identically (Proposition~\ref{prop:compact}), removes infinite-domain truncation error, achieves $5$--$7$ significant digits of grid-converged accuracy at $N = 48$ across $\alpha \in [0.10, 0.49]$, and enables polynomially weighted linearized collocation diagnostics (Section~\ref{sec:hp_num}).
+\item \emph{Weighted essential spectrum of the local transport operator (Section~\ref{sec:fullplane_spec}).} Using global travel-time conjugation, we compute the Fredholm and Weyl essential spectra of the local linearized operator $\widetilde{\mathcal{L}}_{\mathrm{loc}}$ on its maximal domain in $L^2((0, 1), z^\gamma(1 - z)^\beta dz)$ (Proposition~\ref{prop:ess_spec}; this is a statement about the local operator only). Under the hypothesis $a'(0) \ne 0$ it identifies the weight range $\gamma \in (-3, -1)$, $\beta > -1$ for which the essential spectrum lies in $\{\operatorname{Re}\lambda < 0\}$ while the time-shift mode remains in the space. We also record, as floating-point diagnostics only, why unweighted Chebyshev collocation exhibits drifting finite-$N$ modes and why clamping $h(1) = 0$ creates a spurious boundary pair of finite-$N$ eigenvalues.
+\item \emph{Exact algebraic compactification for the half-plane family (Section~\ref{sec:halfplane}).} Introducing the coordinate $y = (1 + x^2)^{-\beta_\infty}$~\cite{boyd2001} cancels the far-field Jacobian singularity in $U'(0)$ identically (Proposition~\ref{prop:compact}) and removes infinite-domain truncation. It supports a floating-point profile solver, whose residuals across $\alpha \in [0.10, 0.49]$ and grid convergence at $\alpha = 1/4$ are archived with the code, and polynomially weighted linearized collocation diagnostics (Section~\ref{sec:hp_num}). These half-plane results are numerical, not computer-assisted proofs.
 \end{itemize}
 
 \section{Exact Continuum Galerkin Formulation at \texorpdfstring{$\alpha = 1/2$}{alpha = 1/2}}\label{sec:galerkin}
@@ -119,7 +119,7 @@ Integrating by parts using $\tilde{\Omega}(\pm 1) = 0$ gives $(\mathcal{T}\tilde
   := \int_{-1}^{1} (\mathcal{T} f)'(s)\,g'(s)\,ds
   = -\frac{1}{\pi}\int_{-1}^{1}\int_{-1}^{1} f'(\sigma)\,g'(s)\log|s - \sigma|\,d\sigma\,ds.
 \]
-Thus $\mathcal{T}$ is a compact, positive-definite, self-adjoint operator on $H_{0,\mathrm{odd}}^1([-1, 1])$, precisely the De Gregorio self-similar operator of~\cite{htw2023}, where qualitative existence, positivity on $(0, 1)$, simplicity of the leading eigenvalue, and global uniqueness up to scaling among positive profiles were established for its leading eigenfunction. We nevertheless keep the nonlinear rational-map formulation~\eqref{eq:Fmap} for the computer-assisted proof in Section~\ref{sec:cap}: it enforces $a(0) = 1$ and $v(L) = 0$ directly in $\ellone$, produces a direct two-sided enclosure of $L^*(1/2) = \mu(a^*)$ alongside $\lambda^* = W_0^*/L^*$, and applies without structural change to the non-self-adjoint $\alpha \ne 1/2$ family.
+Thus $\mathcal{T}$ is a compact, positive-definite, self-adjoint operator on $H_{0,\mathrm{odd}}^1([-1, 1])$, precisely the De Gregorio self-similar operator of~\cite{htw2023}, where qualitative existence, positivity on $(0, 1)$, simplicity of the leading eigenvalue, and global uniqueness up to scaling among positive profiles were established for its leading eigenfunction. We nevertheless keep the nonlinear rational-map formulation~\eqref{eq:Fmap} for the computer-assisted proof in Section~\ref{sec:cap}: it enforces $a(0) = 1$ and $v(L) = 0$ directly in $\ellone$, produces a direct two-sided enclosure of $L^*(1/2) = \mu(a^*)$ alongside $\lambda^* = W_0^*/L^*$, and does not use the self-adjoint structure of the operator $\mathcal{T}$.
 
 \paragraph{Normalization and scaling conversion.}
 By the oddness $\int_{-L}^L \Omega(y)\,dy = 0$, the equation~\eqref{eq:ss_ode} is invariant under the two-parameter scaling $\widetilde{\Omega}(\tilde{x}) = \gamma\,\Omega(\tilde{x}/\beta)$, $\tilde{c}_l = \gamma\,c_l$, with rescaled support radius $\widetilde{L} = \beta L$ and rescaled quotient $\tilde{f}(\tilde{x}) := \widetilde{\Omega}(\tilde{x})/\tilde{x} = (\gamma/\beta)\,a(\tilde{x}^2/(\beta L)^2)$. Matching the normalization $\tilde{f}(0) = 1$, $\tilde{f}''(0) = -2$ used in~\cite{hqsw2026} requires scaling both space and $c_l$ with $\gamma = \beta$ (scaling space alone at fixed $c_l = -1$ alters $\tilde{f}(0)$): setting $\tilde{f}(0) = 1$ fixes $\gamma = \beta$, and $\tilde{f}''(0) = 2 a'(0)/(\beta L)^2 = -2$ gives
@@ -128,6 +128,8 @@ By the oddness $\int_{-L}^L \Omega(y)\,dy = 0$, the equation~\eqref{eq:ss_ode} i
   c_l^{\mathrm{hqsw}} = \beta c_l = -\frac{L_{\mathrm{hqsw}}}{L^*} \approx -0.0955,
 \]
 where $a'(0) \approx -1.8646$ and $L^*(1/2) \approx 14.303291$ under our normalization $a(0) = 1$, $c_l = -1$.
+
+Diagonalizing the logarithmic kernel on an interval in cosine/Chebyshev bases and Galerkin discretizations of first-kind logarithmic-kernel equations are classical~\cite{sloanspence1988,atkinsonsloan1991}; what the validated estimate below needs is the folded, quotient-specific form of the matrix entries and elementary $\ellone$ bounds on all of its columns.
 
 \begin{proposition}[Zero-aliasing closed-form continuum operators]\label{prop:exact_Q}
 Let $O_r := \sum_{m=0}^{r-1} \frac{1}{2m+1}$ denote the $r$-th odd harmonic number. In the shifted-Chebyshev basis $\{T_k^*(z)\}_{k \ge 0}$:
@@ -201,7 +203,11 @@ The right-hand side decreases strictly for $k \ge 10$; evaluating at $k = 97$ yi
   I_{m,0} - I_{m,k}
   = \frac{4 k^2 \bigl(3u^2 - 4(k^2 - 1)\bigr)}{(u^2 - 4)\bigl(u^2 - (2k - 2)^2\bigr)\bigl(u^2 - (2k + 2)^2\bigr)} > 0,
 \]
-and $(I_{m,0} - I_{m,k})/(2m + 1)$ is strictly decreasing in $m \ge J_{\mathrm{start}}$. Rewriting $(Q a)_j = (\sum_{k=0}^N a_k) Q_{j,0} + \sum_{k=1}^N a_k (Q_{j,k} - Q_{j,0})$ yields an $O(J_{\mathrm{start}}^{-4})$ far-tail bound on $\sum_{j \ge J_{\mathrm{start}}} |(Q a)_j|$.
+and $(I_{m,0} - I_{m,k})/(2m + 1)$ is strictly decreasing in $m \ge J_{\mathrm{start}}$. Rewriting $(Q a)_j = (\sum_{k=0}^N a_k) Q_{j,0} + \sum_{k=1}^N a_k (Q_{j,k} - Q_{j,0})$ gives, for $J \ge J_{\mathrm{start}}$,
+\[
+  \sum_{j \ge J} |(Q a)_j| \le \Bigl|\sum_{k=0}^N a_k\Bigr| \sum_{j \ge J} |Q_{j,0}| + \sum_{k=1}^N |a_k| \sum_{j \ge J} |Q_{j,k} - Q_{j,0}|,
+\]
+where the first sum is $O(J^{-2})$ and the second is $O(J^{-4})$ for fixed $N$. The bound is therefore of order $J^{-4}$ only when $\sum_k a_k = 0$; in general the constant-column term must be retained, as in the implementations of Section~\ref{sec:cap}.
 \end{enumerate}
 \end{lemma}
 
@@ -228,7 +234,7 @@ For $j = k$, separating the $m = k - 1$ term ($u = 2k - 1$) yields $|Q_{k,k}| \l
 \]
 Adding $|Q_{0,k}| \le \frac{1}{2(k^2 - 1)}$, the $1 \le j \le k - 1$ and $j = k$ estimates (noting $\frac{1}{3k} + \frac{1}{5k} = \frac{8}{15k}$ and $\frac{1}{2(k^2-1)} + \frac{k-1}{k^2-1} + \frac{1}{k^2-1} = \frac{2k+1}{2(k^2-1)}$), and Part~(2) for $j \ge k + 1$ produces~\eqref{eq:all_k_Q}. Every term on the right-hand side of~\eqref{eq:all_k_Q} decreases strictly for $k \ge 10$, giving $\sup_{k \ge 97} \|Q e_k\|_1 \le 0.040817$.
 
-(4)~The partial-fraction identity follows by direct algebraic reduction. Differentiating $\ln((I_{m,0} - I_{m,k})/u)$ in $u > 2k + 2$ yields $\frac{6u}{3u^2 - 4(k^2-1)} - \frac{2u}{u^2 - (2k+2)^2} - \frac{2u}{u^2 - (2k-2)^2} - \frac{2u}{u^2 - 4} - \frac{1}{u} < 0$ because $3u^2 - 4(k^2-1) > 3(u^2 - (2k+2)^2)$, which implies $\frac{6u}{3u^2 - 4(k^2-1)} < \frac{2u}{u^2 - (2k+2)^2}$. The alternating series test therefore bounds $|Q_{j,k} - Q_{j,0}| \le \frac{8}{\pi}\frac{I_{j,0} - I_{j,k}}{2j+1} = O(k^2 (2j+1)^{-5})$, summing to $O(J_{\mathrm{start}}^{-4})$.
+(4)~The partial-fraction identity follows by direct algebraic reduction. Differentiating $\ln((I_{m,0} - I_{m,k})/u)$ in $u > 2k + 2$ yields $\frac{6u}{3u^2 - 4(k^2-1)} - \frac{2u}{u^2 - (2k+2)^2} - \frac{2u}{u^2 - (2k-2)^2} - \frac{2u}{u^2 - 4} - \frac{1}{u} < 0$ because $3u^2 - 4(k^2-1) > 3(u^2 - (2k+2)^2)$, which implies $\frac{6u}{3u^2 - 4(k^2-1)} < \frac{2u}{u^2 - (2k+2)^2}$. The alternating series test therefore bounds $|Q_{j,k} - Q_{j,0}| \le \frac{8}{\pi}\frac{I_{j,0} - I_{j,k}}{2j+1} = O(k^2 (2j+1)^{-5})$, summing to $O(J^{-4})$ for the difference columns $Q_{j,k} - Q_{j,0}$ ($k \ge 1$). For the constant column, item~(2) with $k = 0$ and $|I_{m,0}| = O(m^{-2})$ give $|Q_{j,0}| = O(j^{-3})$, which sums to $O(J^{-2})$.
 \end{proof}
 
 \section{Infinite-Dimensional Rational-Map CAP at \texorpdfstring{$\alpha = 1/2$}{alpha = 1/2}}\label{sec:cap}
@@ -339,7 +345,7 @@ $S(10^{-7}),\; S(0.03)$ & $0.468335,\; 0.825037$ & Both $< 1$; strictly convex o
 \begin{corollary}[Regularity, boundary conditions, leading eigenvalue, global positivity, and free-boundary slope]\label{cor:bcs}
 The certified solution $a^* \in \ellone$ of Theorem~\ref{thm:cap} defines $a^*(z) = \sum_{k=0}^\infty a_k^* T_k^*(z)$ satisfying:
 \begin{enumerate}[leftmargin=*,topsep=2pt,itemsep=1pt]
-\item $a^*(0) = 1$, $a^*(1) = 0$, $W_0^* \in [4.141874,\, 4.141882]$, and the eigenvalue $\lambda^* := W_0^*/L^*(1/2) \in [0.28957481,\, 0.28957554]$ is the simple leading (largest) eigenvalue of~\eqref{eq:K_eig} on $\ellone$ and of $\mathcal{T}$ on $H_{0,\mathrm{odd}}^1([-1, 1])$;
+\item $a^*(0) = 1$, $a^*(1) = 0$, $W_0^* \in [4.141874,\, 4.141882]$, and the eigenvalue $\lambda^* := W_0^*/L^*(1/2) \in [0.28957481,\, 0.28957554]$ is the simple leading (largest) eigenvalue of $\mathcal{T}$ on $H_{0,\mathrm{odd}}^1([-1, 1])$ and the leading eigenvalue of~\eqref{eq:K_eig} on $\ellone$, with a one-dimensional eigenspace;
 \item $a^* \in C^{1,\gamma}([0, 1]) \cap C^\infty([0, 1))$ for every $\gamma \in (0, 1)$, so $\Omega^*(x) = x\,a^*((x/L^*)^2)$ is a classical solution of~\eqref{eq:ss_ode} on $(-L^*, L^*)$;
 \item $a^*(z) > 0$ for every $z \in [0, 1)$; and
 \item $a^*(z) \ge 0.1867\,(1 - z)$ for all $z \in [0.9998, 1)$, so the free-boundary slope $c_1 := -a^{*\prime}(1)$ satisfies $c_1 \ge 0.1867 > 0$.
@@ -382,7 +388,7 @@ By Part~(2), $\tilde{\Omega}^* \in C^{1,\gamma}([-1, 1]) \subset H_{0,\mathrm{od
   < 0.1677
   < 2(\lambda^*)^2
 \]
-(also verified directly in \texttt{flint.arb}). Hence no other eigenvalue---and no second linearly independent eigenfunction at $\lambda^*$---can satisfy $|\lambda| \ge \lambda^*$, proving that $\lambda^*$ is the simple leading eigenvalue of $\mathcal{T}$ on $H_{0,\mathrm{odd}}^1([-1, 1])$. Moreover, any nonzero eigenfunction $a \in \ellone$ of $K a = \lambda a$ with $\lambda \ne 0$ satisfies $a(1) = \lambda^{-1}(K a)(1) = 0$, so $\tilde{\Omega}(s) := s\,a(s^2)$ solves $\mathcal{T}\tilde{\Omega} = \lambda\tilde{\Omega}$ and therefore belongs to $C^{1,\gamma}([-1, 1]) \subset H_{0,\mathrm{odd}}^1([-1, 1])$ by the same two-step H\"older bootstrap; thus $\lambda^*$ is likewise the simple leading eigenvalue of $K$ on $\ellone$, completing~(1).
+(also verified directly in \texttt{flint.arb}). Hence no other eigenvalue---and no second linearly independent eigenfunction at $\lambda^*$---can satisfy $|\lambda| \ge \lambda^*$, proving that $\lambda^*$ is the simple leading eigenvalue of $\mathcal{T}$ on $H_{0,\mathrm{odd}}^1([-1, 1])$. Moreover, any nonzero eigenfunction $a \in \ellone$ of $K a = \lambda a$ with $\lambda \ne 0$ satisfies $a(1) = \lambda^{-1}(K a)(1) = 0$, so $\tilde{\Omega}(s) := s\,a(s^2)$ solves $\mathcal{T}\tilde{\Omega} = \lambda\tilde{\Omega}$ and therefore belongs to $C^{1,\gamma}([-1, 1]) \subset H_{0,\mathrm{odd}}^1([-1, 1])$ by the same two-step H\"older bootstrap; thus every nonzero eigenpair of $K$ on $\ellone$ (over $\C$) is an eigenpair of $\mathcal{T}$, and $\lambda^*$ is likewise the leading eigenvalue of $K$ on $\ellone$ with a one-dimensional eigenspace, completing~(1). (Algebraic multiplicity on $\ellone$ is not addressed here.)
 
 For~(3)--(4), 60-digit interval subdivision of the degree-$96$ polynomial $\bar{a}$ with $\|\bar{a}'\|_\infty \le 1.8773$ (verified in both \texttt{mpmath.iv} via \codefile{validate/verify_global_positivity.py} and \texttt{flint.arb} via \codefile{validate/hqsw_alpha_half_certify_arb.py}) proves
 \[
@@ -405,7 +411,7 @@ Subtracting gives $a^*(s^2) \ge (0.417795 - 0.044383)(1 - s) \ge 0.3734(1 - s) \
 \end{proof}
 
 \begin{remark}[Independent arithmetic cross-verification and auxiliary consistency checks]
-All rigorous enclosures of Theorem~\ref{thm:cap} and Corollary~\ref{cor:bcs} are independently certified by two distinct outward-rounded arithmetic backends at 60 decimal digits: \texttt{mpmath.iv} (\texttt{mpmath}~1.3.0; \codefile{validate/hqsw_alpha_half_certify.py} and \codefile{validate/verify_global_positivity.py}) and the C library FLINT/Arb (\texttt{python-flint}~0.9.0, \texttt{flint.arb}, with zero \texttt{mpmath} calls; \codefile{validate/hqsw_alpha_half_certify_arb.py}, completing in $< 1\,\mathrm{s}$). In addition, \codefile{validate/hqsw_consistency_checks.py} cross-checks the closed-form operators $Q_{j,k}, \phi_0, \phi_1$ against 35-digit adaptive quadrature, tests the all-$k$ and column-tail bounds against direct summations up to $k = 1000$, verifies~\eqref{eq:rat_rem} to $3.8 \times 10^{-50}$ in 50-digit arithmetic on random perturbations, checks lossless integer-tuple interval decoding under $1\%$ bound inflation, compares the enclosure of $L^*(1/2)$ against the $N = 192$ collocation solution, and verifies SHA-256 digests of the certificate inputs.
+All rigorous enclosures of Theorem~\ref{thm:cap} and Corollary~\ref{cor:bcs} are computed by two distinct outward-rounded arithmetic backends at 60 decimal digits (the two implementations share the analytic formulas and the dyadic witness $\bar{a}$, so their agreement tests the arithmetic and the implementation rather than the formulas): \texttt{mpmath.iv} (\texttt{mpmath}~1.3.0; \codefile{validate/hqsw_alpha_half_certify.py} and \codefile{validate/verify_global_positivity.py}) and the C library FLINT/Arb~\cite{johansson2017} (\texttt{python-flint}~0.9.0, \texttt{flint.arb}, with zero \texttt{mpmath} calls; \codefile{validate/hqsw_alpha_half_certify_arb.py}, completing in $< 1\,\mathrm{s}$). In addition, \codefile{validate/hqsw_consistency_checks.py} cross-checks the closed-form operators $Q_{j,k}, \phi_0, \phi_1$ against 35-digit adaptive quadrature, tests the all-$k$ and column-tail bounds against direct summations up to $k = 1000$, verifies~\eqref{eq:rat_rem} to $3.8 \times 10^{-50}$ in 50-digit arithmetic on random perturbations, checks lossless integer-tuple interval decoding under $1\%$ bound inflation, compares the enclosure of $L^*(1/2)$ against the $N = 192$ collocation solution, and verifies SHA-256 digests of the certificate inputs.
 \end{remark}
 
 \section{Weighted Essential Spectrum of the Local Transport Operator}\label{sec:fullplane_spec}
@@ -455,7 +461,7 @@ where $V(s) := (1 + \gamma) W_0 a(z(s)) + 3 W_0 z(s) a'(z(s)) - \beta W_0 z(s)\f
 \begin{remark}[Numerical collocation diagnostic, boundary-condition trap, and open stability problem]
 Proposition~\ref{prop:ess_spec} characterizes only the local transport part $\widetilde{\mathcal{L}}_{\mathrm{loc}}$; we do not prove here that the nonlocal perturbation $\widetilde{\mathcal{L}}_{\mathrm{nl}}$ is relatively compact with respect to $\widetilde{\mathcal{L}}_{\mathrm{loc}}$ on $L^2_{\gamma,\beta}$, so Weyl invariance of the essential spectrum and rigorous linear stability of the full operator $\widetilde{\mathcal{L}}_\alpha$ remain open.
 
-As a floating-point diagnostic on Chebyshev collocation discretizations of $\widetilde{\mathcal{L}}_\alpha$, note that because $h_{\mathrm{time}}(1) = a'(1) = -c_1 \ne 0$, the free-boundary node $z = 1$ must remain unconstrained: removing only the identically zero $z = 0$ row and column leaves the $N \times N$ matrix $L_{\mathrm{bdy}}$ on Lobatto nodes $z_1, \dots, z_N$ (with $z_N = 1$). Across $\alpha \in [0.30, 0.50]$ (\texttt{validate/hqsw\_fullplane\_spectrum.py}), $L_{\mathrm{bdy}}$ recovers $\lambda_{\mathrm{time}} = 1.000000$ to $6$--$7$ digits at $N = 128$--$192$ (while the full $(N+1) \times (N+1)$ matrix also recovers $\lambda_{\mathrm{scale}} = 0$) and produces no unstable nontrivial eigenvalues. However, the rightmost nontrivial collocation eigenvalues at $\alpha = 1/2$ do not converge to an isolated discrete limit: they drift monotonically leftward with truncation degree ($-1.941$ at $N = 48$, $-1.945$ at $N = 64$, $-1.950$ at $N = 96$, $-1.954$ at $N = 128$, $-1.959$ at $N = 192$; and similarly $-0.932$ to $-1.874$ across $\alpha \in [0.30, 0.49]$). Because polynomial collocation implicitly restricts to smooth perturbations vanishing at $z = 0$ (unlike unweighted $L^2((0, 1), dz)$, where Proposition~\ref{prop:ess_spec} gives $\alpha_+ = W_0 > 0$), these drifting finite-$N$ eigenvalues do not establish an intrinsic continuum spectral gap of $\widetilde{\mathcal{L}}_\alpha$. By contrast, clamping $h(1) = 0$ (restricting to interior nodes $z_1, \dots, z_{N-1}$, matrix $L_{\mathrm{int}}$) forces $h(z) = O(1 - z)$, where $\widetilde{\mathcal{L}}_{\mathrm{loc}}(1 - z) = o(1 - z)$ as $z \to 1^-$, corrupting $\lambda_{\mathrm{time}}$ to $\approx 1.022$ and producing a spurious complex-conjugate boundary pair drifting toward $\operatorname{Re}\lambda = 0^-$ as $N$ increases (Figure~\ref{fig:spec}a).
+As a floating-point diagnostic on Chebyshev collocation discretizations of $\widetilde{\mathcal{L}}_\alpha$, note that because $h_{\mathrm{time}}(1) = a'(1) = -c_1 \ne 0$, the free-boundary node $z = 1$ must remain unconstrained: removing only the identically zero $z = 0$ row and column leaves the $N \times N$ matrix $L_{\mathrm{bdy}}$ on Lobatto nodes $z_1, \dots, z_N$ (with $z_N = 1$). Across $\alpha \in [0.30, 0.50]$ (\texttt{validate/hqsw\_fullplane\_spectrum.py}), $L_{\mathrm{bdy}}$ recovers $\lambda_{\mathrm{time}} = 1.000000$ to $6$--$7$ digits at $N = 128$--$192$ (while the full $(N+1) \times (N+1)$ matrix also recovers $\lambda_{\mathrm{scale}} = 0$) and, apart from the two symmetry modes, shows no computed eigenvalue with positive real part (filtering details and the raw spectra are in \texttt{validate/hqsw\_fullplane\_spectrum.py} and its JSON output). However, the rightmost nontrivial collocation eigenvalues at $\alpha = 1/2$ do not converge to an isolated discrete limit: they drift monotonically leftward with truncation degree ($-1.941$ at $N = 48$, $-1.945$ at $N = 64$, $-1.950$ at $N = 96$, $-1.954$ at $N = 128$, $-1.959$ at $N = 192$; and similarly $-0.932$ to $-1.874$ across $\alpha \in [0.30, 0.49]$). Because polynomial collocation implicitly restricts to smooth perturbations vanishing at $z = 0$ (unlike unweighted $L^2((0, 1), dz)$, where Proposition~\ref{prop:ess_spec} gives $\alpha_+ = W_0 > 0$), these drifting finite-$N$ eigenvalues do not establish an intrinsic continuum spectral gap of $\widetilde{\mathcal{L}}_\alpha$. By contrast, clamping $h(1) = 0$ (restricting to interior nodes $z_1, \dots, z_{N-1}$, matrix $L_{\mathrm{int}}$) forces $h(z) = O(1 - z)$, where $\widetilde{\mathcal{L}}_{\mathrm{loc}}(1 - z) = o(1 - z)$ as $z \to 1^-$, corrupting $\lambda_{\mathrm{time}}$ to $\approx 1.022$ and producing a spurious complex-conjugate boundary pair whose real part moves toward $0^-$ over the computed range of $N$ (Figure~\ref{fig:spec}a).
 \end{remark}
 
 \section{Exact Half-Plane Compactification and Weighted Collocation Diagnostics}\label{sec:halfplane}
@@ -511,7 +517,7 @@ Part~(1) follows from $1 - y = 1 - (1 + x^2)^{-\beta_\infty} = \beta_\infty x^2 
   f(\xi)\xi^{-2\alpha}\,d\xi
   = y^{\frac{p}{2\beta_\infty}}\, y^{\frac{2\alpha + 1}{2\beta_\infty}} \bigl(1 - y^{1/\beta_\infty}\bigr)^{-\alpha - 1/2} \frac{g(y)\,dy}{2\beta_\infty y^{1 + 1/\beta_\infty}}.
 \]
-The net exponent of $y$ is $\frac{p + 2\alpha + 1 - 2}{2\beta_\infty} - 1 = \frac{2\beta_\infty}{2\beta_\infty} - 1 = 0$ identically, leaving only an integrable $(1 - y)^{-\alpha - 1/2}$ Jacobi weight at $y = 1$ handled exactly by Gauss--Jacobi quadrature.
+The net exponent of $y$ is $\frac{p + 2\alpha + 1 - 2}{2\beta_\infty} - 1 = \frac{2\beta_\infty}{2\beta_\infty} - 1 = 0$ identically, leaving only an integrable $(1 - y)^{-\alpha - 1/2}$ Jacobi weight at $y = 1$, which is absorbed into the weight of a Gauss--Jacobi quadrature rule (the quadrature is numerical, not exact).
 \end{proof}
 
 In the compactified variable~\eqref{eq:y_map}, $x \frac{d}{dx} = -2\beta_\infty y (1 - y^{1/\beta_\infty}) \frac{d}{dy}$, so~\eqref{eq:hp_ode_norm} transforms into the regular first-order ODE on $y \in [0, 1]$:
@@ -524,7 +530,7 @@ whose right-hand side vanishes at both $y = 1$ (since $V(1) = 1$) and $y = 0$ (s
 \begin{figure}[ht]
 \centering
 \includegraphics[width=\textwidth]{figures/fig2_halfplane_compactification.pdf}
-\caption{Exact half-plane compactification $y = (1 + x^2)^{-\beta_\infty}$. (a)~Free scaling exponents $c_l / c_\theta$, $\tilde{c}_l$, $\tilde{c}_\theta$ across $\alpha \in [0.10, 0.49]$ at $N = 48$ converging smoothly to the exact Burgers limit $(3, 1.5, 0.5)$ as $\alpha \to \frac{1}{2}^-$. (b)~Pre-asymptotic geometric Chebyshev decay at $\alpha = 0.25$ ($|a_N| \sim 1.334^{-N}$ down to $3.08 \times 10^{-10}$, ODE residual $5.64 \times 10^{-8}$ at $N = 64$) compared against the $1.1 \times 10^{-2}$ truncated-domain error of~\cite{hqsw2026}.}
+\caption{Exact half-plane compactification $y = (1 + x^2)^{-\beta_\infty}$. (a)~Free scaling exponents $c_l / c_\theta$, $\tilde{c}_l$, $\tilde{c}_\theta$ across $\alpha \in [0.10, 0.49]$ at $N = 48$, approaching the Burgers values $(3, 1.5, 0.5)$ at $\alpha = 1/2$ (floating-point computation; no proof of convergence as $\alpha \to \frac{1}{2}^-$). (b)~Pre-asymptotic geometric Chebyshev decay at $\alpha = 0.25$ ($|a_N| \sim 1.334^{-N}$ down to $3.08 \times 10^{-10}$, ODE residual $5.64 \times 10^{-8}$ at $N = 64$).}
 \label{fig:hp_comp}
 \end{figure}
 
@@ -532,7 +538,7 @@ whose right-hand side vanishes at both $y = 1$ (since $V(1) = 1$) and $y = 0$ (s
 
 Discretizing~\eqref{eq:hp_ode_y} on the $N$-node Chebyshev--Lobatto grid on $y \in [0, 1]$ with $f(1) = 1/2$ and split Gauss--Jacobi quadrature panels (\texttt{validate/\allowbreak hqsw\_\allowbreak halfplane\_\allowbreak clean.py} and \texttt{validate/\allowbreak hqsw\_\allowbreak halfplane\_\allowbreak spectrum.py}) yields the following floating-point numerical findings (not computer-assisted proofs):
 \begin{enumerate}[leftmargin=*,topsep=2pt,itemsep=1pt]
-\item \emph{Elimination of domain truncation and grid convergence.} Comparing $N = 48$ against $N = 64$ collocation grids across $\alpha \in [0.10, 0.49]$ shows $5$--$7$ significant digits of relative agreement in the free scaling exponents (relative difference $1.5 \times 10^{-5}$ at $\alpha = 0.49$ with pointwise residual $7.2 \times 10^{-6}$ for~\eqref{eq:hp_ode_y}, and relative difference $6.3 \times 10^{-8}$ at $\alpha = 0.25$ with residual $3.9 \times 10^{-6}$; Table~\ref{tab:hp_table}), approaching the Burgers values $(c_l/c_\theta, \tilde{c}_l, \tilde{c}_\theta) = (3, 1.5, 0.5)$ as $\alpha \to \frac{1}{2}^-$. At $\alpha = 0.25$ ($1/\beta_\infty \approx 5.30$), the Chebyshev coefficients exhibit pre-asymptotic geometric decay $|a_k| \sim 1.334^{-k}$, reaching $|a_{64}| = 3.08 \times 10^{-10}$ and pointwise ODE residual $5.64 \times 10^{-8}$ at $N = 64$ (Figure~\ref{fig:hp_comp}b).
+\item \emph{Elimination of domain truncation and grid convergence.} The compactified discretization has no truncated far field. At $\alpha = 0.25$ ($1/\beta_\infty \approx 5.30$), refining the grid from $N = 24$ to $N = 64$ (archived in \texttt{validate/hqsw\_halfplane\_clean.json}) changes the scaling exponents $c_l$, $\tilde{c}_l$, $\tilde{c}_\theta$ by a relative amount of order $6 \times 10^{-8}$ between $N = 48$ and $N = 64$, while the pointwise ODE residual falls from $3.9 \times 10^{-6}$ to $5.6 \times 10^{-8}$; the Chebyshev coefficients exhibit pre-asymptotic geometric decay $|a_k| \sim 1.334^{-k}$, reaching $|a_{64}| = 3.08 \times 10^{-10}$ (Figure~\ref{fig:hp_comp}b). Across $\alpha \in [0.10, 0.49]$ at $N = 48$ the pointwise ODE residual of~\eqref{eq:hp_ode_y} ranges from $2.6 \times 10^{-6}$ to $1.1 \times 10^{-4}$ (Table~\ref{tab:hp_table}), and the computed exponents approach the Burgers values $(c_l/c_\theta, \tilde{c}_l, \tilde{c}_\theta) = (3, 1.5, 0.5)$ as $\alpha$ increases toward $1/2$. The ODE residual is evaluated on the collocation grid and is not an a posteriori error bound.
 \item \emph{Polynomially weighted linearized spectrum.} Linearizing the dynamic-rescaling equation $\partial_\tau \Theta = \tilde{c}_\theta\bigl(\Theta - (c_l x + \lambda_0 U[\Theta](x))\partial_x \Theta\bigr)$ around $\Theta$ and substituting the weighted perturbation ansatz $\eta(x) = x(1 + x^2)^{-p/2} y^{-\gamma} h(y)$ ($\gamma \in (0, 1)$, effective decay exponent $p_{\mathrm{eff}} := p - 2\gamma\beta_\infty > 1 - 2\alpha$ keeping $U[\eta]$ integrable) produces the weighted linearized operator
 \begin{equation}\label{eq:L_hp_weighted}
 \begin{aligned}
@@ -546,13 +552,13 @@ Discretizing~\eqref{eq:hp_ode_y} on the $N$-node Chebyshev--Lobatto grid on $y \
   \biggr],
 \end{aligned}
 \end{equation}
-where $\theta_p(y) := (1 - p(1 - y^{1/\beta_\infty})) g(y) - 2\beta_\infty y(1 - y^{1/\beta_\infty}) g'(y)$. Using $2\beta_\infty \tilde{c}_l = 1$, the local multiplier at $y = 0$ evaluates identically to $-\gamma$, shifting the far-field essential spectrum leftward linearly in $-\gamma$. Discretizing~\eqref{eq:L_hp_weighted} at $N = 56$ with $h(0) = 0$ across $\alpha \in [0.10, 0.49]$ (cross-checked between $\gamma = 0.75$ and $\gamma = 0.88$):
+where $\theta_p(y) := (1 - p(1 - y^{1/\beta_\infty})) g(y) - 2\beta_\infty y(1 - y^{1/\beta_\infty}) g'(y)$. Using $2\beta_\infty \tilde{c}_l = 1$, the local multiplier at $y = 0$ evaluates identically to $-\gamma$. We do not analyze a closed weighted realization of~\eqref{eq:L_hp_weighted} on the half-line, so this is a statement about the endpoint multiplier of the discretized operator and not a continuum spectral result. Discretizing~\eqref{eq:L_hp_weighted} at $N = 56$ with $h(0) = 0$ across $\alpha \in [0.10, 0.49]$ (cross-checked between $\gamma = 0.75$ and $\gamma = 0.88$):
   \begin{itemize}[leftmargin=*,topsep=1pt,itemsep=1pt]
   \item The time-shift symmetry eigenvalue $\lambda = +1$ is recovered to $7$--$8$ digits with $\gamma$-invariance $|\Delta_\gamma \lambda| \sim 10^{-10}$.
-  \item No unstable nontrivial eigenvalues appear across $\alpha \in [0.10, 0.49]$.
-  \item At $\gamma = 0.88$ and $N = 56$, all nontrivial discretized modes lie in $\operatorname{Re}\lambda \le -0.2042$ ($\alpha = 0.49$) down to $-0.3211$ ($\alpha = 0.25$; Table~\ref{tab:hp_table}, Figure~\ref{fig:spec}b), providing preliminary numerical evidence against unstable point eigenvalues in the weighted discretization (though not a proof of linear stability or of a weight-independent spectral gap).
+  \item Apart from the two symmetry modes (eigenvalues within $10^{-2}$ of $1$ or $0$), no computed eigenvalue has positive real part across $\alpha \in [0.10, 0.49]$; the eight rightmost raw eigenvalues at $\gamma = 0.88$ are archived in \texttt{validate/hqsw\_halfplane\_spectrum.json}.
+  \item At $\gamma = 0.88$ and $N = 56$, all nontrivial discretized modes lie in $\operatorname{Re}\lambda \le -0.2042$ ($\alpha = 0.49$) down to $-0.3211$ ($\alpha = 0.25$; Table~\ref{tab:hp_table}, Figure~\ref{fig:spec}b), which is numerical evidence about the discretization only: it is neither a proof of linear stability nor of a weight-independent spectral gap.
   \end{itemize}
-\item \emph{Discretization caveats.} Because $y^\gamma$ has unbounded derivative at $y = 0$, the scaling symmetry eigenvalue $\lambda = 0$ shows small $O(10^{-3})$ error ($+0.0037$ at $\alpha = 0.49, N = 56$, rising mildly to $+0.0044$ at $N = 96$), $\max\operatorname{Re}\lambda_{\mathrm{nontriv}}$ at $\alpha = 0.49, \gamma = 0.88$ shifts gently toward the shifted essential-spectrum boundary as $N$ increases (from $-0.2042$ at $N = 56$ to $-0.1668$ at $N = 96$), and for $\alpha \le 0.20$ the rightmost nontrivial modes in Table~\ref{tab:hp_table} are high-frequency discretization modes.
+\item \emph{Discretization caveats.} Because $y^\gamma$ has unbounded derivative at $y = 0$, the scaling symmetry eigenvalue $\lambda = 0$ is computed with an $O(10^{-3})$ error ($+0.0037$ at $\alpha = 0.49, N = 56$), the rightmost nontrivial eigenvalue depends on $N$ and $\gamma$ and should be read as a property of the discretization, not as a continuum spectral gap, and for $\alpha \le 0.20$ the rightmost nontrivial modes in Table~\ref{tab:hp_table} are high-frequency discretization modes.
 \end{enumerate}
 
 \begin{table}[ht]
@@ -579,7 +585,7 @@ $\alpha$ & $c_l / c_\theta$ & $\tilde{c}_l$ & $\tilde{c}_\theta$ & $\beta_\infty
 \begin{figure}[ht]
 \centering
 \includegraphics[width=\textwidth]{figures/fig3_spectral_contrast.pdf}
-\caption{Floating-point collocation spectrum diagnostics across both 1D-gSQG families. (a)~Full-plane compactly supported profile at $\alpha = 1/2$: keeping the free-boundary node $z = 1$ ($L_{\mathrm{bdy}}$) recovers $\lambda_{\mathrm{time}} = 1.000000$ with no unstable modes while the rightmost nontrivial collocation mode drifts monotonically leftward ($-1.941$ to $-1.959$), whereas clamping $h(1) = 0$ ($L_{\mathrm{int}}$) creates a spurious boundary pair drifting toward $\operatorname{Re}\lambda = 0^-$. (b)~Half-plane focusing profile ($N = 56$, $\gamma = 0.88$): rightmost nontrivial discretized modes remain in the left half-plane across $\alpha \in [0.10, 0.49]$.}
+\caption{Floating-point collocation spectrum diagnostics across both 1D-gSQG families. (a)~Full-plane compactly supported profile at $\alpha = 1/2$: keeping the free-boundary node $z = 1$ ($L_{\mathrm{bdy}}$) recovers $\lambda_{\mathrm{time}} = 1.000000$ with no unstable modes while the rightmost nontrivial collocation mode drifts monotonically leftward ($-1.941$ to $-1.959$), whereas clamping $h(1) = 0$ ($L_{\mathrm{int}}$) creates a spurious boundary pair drifting toward $\operatorname{Re}\lambda = 0^-$. (b)~Half-plane focusing profile ($N = 56$, $\gamma = 0.88$): apart from the two symmetry modes, the rightmost discretized modes remain in the left half-plane across $\alpha \in [0.10, 0.49]$.}
 \label{fig:spec}
 \end{figure}
 
@@ -587,7 +593,7 @@ $\alpha$ & $c_l / c_\theta$ & $\tilde{c}_l$ & $\tilde{c}_\theta$ & $\beta_\infty
 
 Four natural analytical and computational problems remain open for future work:
 \begin{enumerate}[leftmargin=*,topsep=2pt,itemsep=1pt]
-\item \emph{Non-self-adjoint full-plane CAP ($\alpha \ne 1/2$).} Extending Theorem~\ref{thm:cap} across $\alpha \in (0, 1) \setminus \{1/2\}$ requires replacing the exact trigonometric diagonalization of Proposition~\ref{prop:exact_Q} with rigorous interval enclosures of the power-law Biot--Savart operator and its Chebyshev tail norms, while retaining the rational-map remainder structure of Lemma~\ref{lem:remainder}.
+\item \emph{Full-plane CAP for $\alpha \ne 1/2$.} Extending Theorem~\ref{thm:cap} across $\alpha \in (0, 1) \setminus \{1/2\}$ requires replacing the exact trigonometric diagonalization of Proposition~\ref{prop:exact_Q} with rigorous interval enclosures of the power-law Biot--Savart operator and its Chebyshev tail norms, while retaining the rational-map remainder structure of Lemma~\ref{lem:remainder}.
 \item \emph{Relative compactness of $\widetilde{\mathcal{L}}_{\mathrm{nl}}$.} Determining whether the nonlocal perturbation $\widetilde{\mathcal{L}}_{\mathrm{nl}}$ is $\widetilde{\mathcal{L}}_{\mathrm{loc}}$-compact (or admits a sharp weighted coercivity estimate) on $L^2_{\gamma,\beta}$ for $\gamma \in (-3, -1)$, $\beta > -1$ is the key missing ingredient for extending Proposition~\ref{prop:ess_spec} to Weyl invariance and rigorous linear stability of $\widetilde{\mathcal{L}}_\alpha$.
 \item \emph{Weighted-space discretizations.} Constructing Galerkin or Petrov--Galerkin discretizations directly in $L^2_{\gamma,\beta}$ would eliminate the mismatch between unweighted Chebyshev collocation and the weighted essential-spectrum strip of Proposition~\ref{prop:ess_spec}.
 \item \emph{Half-plane CAP and weighted essential spectrum.} Turning the algebraic compactification~\eqref{eq:y_map} into a computer-assisted existence and local-uniqueness proof for $\alpha \in (0, 1/2)$ requires a Banach space that accommodates the high-order $y^{1/\beta_\infty}$ branch behavior at $y = 0$, together with an analytic characterization of the essential spectrum of~\eqref{eq:L_hp_weighted}.
@@ -607,7 +613,13 @@ All 60-digit interval- and ball-arithmetic CAP scripts in \codefile{validate/} (
 \paragraph{Declaration of AI-Assisted Tools.}
 Large language models, including Anthropic Claude (through Claude Code), Google Gemini, and Grok (through Grok Build), were used to assist with numerical and interval-arithmetic script development, the auxiliary Lean~4 script, proof drafting, and manuscript editing. The division of work among these tools was not recorded in detail. The author assumes responsibility for all content.
 
-\begin{thebibliography}{22}
+\begin{thebibliography}{25}
+
+\bibitem{atkinsonsloan1991}
+K.~E.~Atkinson and I.~H.~Sloan.
+The numerical solution of first-kind logarithmic-kernel integral equations on smooth open arcs.
+\emph{Math.\ Comp.}, 56(193):119--139, 1991
+(\texttt{doi:10.1090/\allowbreak S0025-5718-1991-\allowbreak 1052084-0}).
 
 \bibitem{boyd2001}
 J.~P.~Boyd.
@@ -627,12 +639,14 @@ Stable nearly self-similar blowup of the 2D Boussinesq and 3D Euler equations wi
 \bibitem{chen2023}
 J.~Chen and T.~Y.~Hou.
 Stable nearly self-similar blowup of the 2D Boussinesq and 3D Euler equations with smooth data~II: Rigorous numerics.
-\emph{Multiscale Model.\ Simul.}, 23(1):25--130, 2025.
+\emph{Multiscale Model.\ Simul.}, 23(1):25--130, 2025
+(\texttt{doi:10.1137/23M1580395}).
 
 \bibitem{chen2021dg}
 J.~Chen, T.~Y.~Hou, and D.~Huang.
 On the finite time blowup of the De Gregorio model for the 3D Euler equations.
 \emph{Comm.\ Pure Appl.\ Math.}, 74(6):1282--1350, 2021.
+\texttt{doi:10.1002/cpa.21991} (\texttt{arXiv:1905.06387}).
 
 \bibitem{clm1985}
 P.~Constantin, P.~D.~Lax, and A.~Majda.
@@ -674,13 +688,19 @@ The periodic generalized Constantin--Lax--Majda equation~II: Global regularity a
 D.~Huang, X.~Qin, X.~Wang, and D.~Wei.
 Self-similar finite-time blowups with smooth profiles of the generalized Constantin--Lax--Majda model.
 \emph{Arch.\ Ration.\ Mech.\ Anal.}, 248:art.~22, 2024
-(\texttt{arXiv:2305.05895}).
+(\texttt{doi:10.1007/s00205-024-01971-3}, \texttt{arXiv:2305.05895}).
 
 \bibitem{htw2023}
 D.~Huang, J.~Tong, and D.~Wei.
 On self-similar finite-time blowups of the De Gregorio model on the real line.
 \emph{Comm.\ Math.\ Phys.}, 402(3):2791--2829, 2023
-(\texttt{arXiv:2209.08232}).
+(\texttt{doi:10.1007/s00220-023-04784-9}, \texttt{arXiv:2209.08232}).
+
+\bibitem{johansson2017}
+F.~Johansson.
+Arb: Efficient arbitrary-precision midpoint-radius interval arithmetic.
+\emph{IEEE Trans.\ Comput.}, 66(8):1281--1292, 2017
+(\texttt{doi:10.1109/TC.2017.2690633}).
 
 \bibitem{kapitula2013}
 T.~Kapitula and K.~Promislow.
@@ -695,7 +715,8 @@ T.~Kato.
 \bibitem{lessard2014}
 J.-P.~Lessard and C.~Reinhardt.
 Rigorous numerics for nonlinear differential equations using Chebyshev series.
-\emph{SIAM J.\ Numer.\ Anal.}, 52(1):1--22, 2014.
+\emph{SIAM J.\ Numer.\ Anal.}, 52(1):1--22, 2014
+(\texttt{doi:10.1137/13090883X}).
 
 \bibitem{lss2021}
 P.~M.~Lushnikov, D.~A.~Silantyev, and M.~Siegel.
@@ -706,6 +727,12 @@ Collapse vs.\ blow up and global existence in the generalized Constantin--Lax--M
 H.~Okamoto, T.~Sakajo, and M.~Wunsch.
 On a generalization of the Constantin--Lax--Majda equation.
 \emph{Nonlinearity}, 21(10):2447--2461, 2008.
+
+\bibitem{sloanspence1988}
+I.~H.~Sloan and A.~Spence.
+The Galerkin method for integral equations of the first kind with logarithmic kernel: Theory.
+\emph{IMA J.\ Numer.\ Anal.}, 8(1):105--122, 1988
+(\texttt{doi:10.1093/\allowbreak imanum/8.1.105}).
 
 \bibitem{trefethen2013}
 L.~N.~Trefethen.
